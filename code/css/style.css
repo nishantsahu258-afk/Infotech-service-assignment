@@ -64,10 +64,11 @@ button { font: inherit; background: none; border: 0; padding: 0; cursor: pointer
 .text-underline::after {
   content: "";
   position: absolute;
-  left: 0;
-  top: calc(100% + 0.08em);
-  width: 104%;
-  height: 0.3em;
+  /* measured from the Figma frames: stroke starts just under the baseline */
+  left: -0.05em;
+  top: calc(50% + 0.57em);
+  width: 5.5em;
+  aspect-ratio: 350 / 15;
   background: url("../assets/images/underline.png") no-repeat center / 100% 100%;
   pointer-events: none;
 }
@@ -229,7 +230,98 @@ button { font: inherit; background: none; border: 0; padding: 0; cursor: pointer
 
 .hero__buttons { display: flex; flex-wrap: wrap; gap: 24px; }
 
-.hero__media img { width: 100%; }
+/* Banner (Figma "Group 21", 739 x 607): illustration + chevrons + 2 stat cards.
+   Positions are % of the box; card sizes use --k (1px at design size). */
+.hero__media {
+  --k: var(--u);
+  position: relative;
+  width: 100%;
+  aspect-ratio: 739 / 607;
+}
+
+.hero__chevrons {
+  position: absolute;
+  left: 0.27%;
+  top: 0;
+  width: 18.58%;
+}
+
+.hero__illustration {
+  position: absolute;
+  left: 0;
+  top: 11.24%;
+  width: 100%;
+}
+
+.stat {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  border-radius: calc(10 * var(--k));
+  text-transform: capitalize;
+}
+
+.stat--trusted {
+  left: 7.04%;
+  top: 58.15%;
+  width: calc(255 * var(--k));
+  height: calc(121 * var(--k));
+  padding-left: calc(16 * var(--k));
+  gap: calc(20 * var(--k));
+  background: var(--white);
+}
+
+.stat__icon {
+  width: calc(80 * var(--k));
+  height: calc(80 * var(--k));
+  flex-shrink: 0;
+}
+
+.stat__text { display: flex; flex-direction: column; gap: calc(1 * var(--k)); }
+
+.stat__label {
+  font-weight: 500;
+  font-size: calc(20 * var(--k));
+  line-height: calc(23 * var(--k));
+}
+
+.stat__number {
+  font-weight: 800;
+  font-size: calc(40 * var(--k));
+  line-height: calc(47 * var(--k));
+  color: var(--primary);
+}
+
+.stat--rating {
+  left: 48.44%;
+  top: 38.88%;
+  width: calc(252 * var(--k));
+  height: calc(105 * var(--k));
+  padding-left: calc(22 * var(--k));
+  gap: calc(20 * var(--k));
+  background: rgba(255, 255, 255, .79);
+  -webkit-backdrop-filter: blur(45px);
+          backdrop-filter: blur(45px);
+}
+
+.stat__score {
+  font-family: "Inter", var(--font-main);
+  font-weight: 600;
+  font-size: calc(40 * var(--k));
+  line-height: calc(48 * var(--k));
+  color: var(--primary);
+}
+
+.stat__meta { display: flex; flex-direction: column; gap: calc(11 * var(--k)); }
+
+.stat__stars { display: flex; gap: calc(4 * var(--k)); }
+.stat__stars svg { width: calc(17 * var(--k)); height: calc(16 * var(--k)); }
+
+.stat__caption {
+  font-weight: 600;
+  font-size: calc(20 * var(--k));
+  line-height: calc(23 * var(--k));
+}
 
 /* =========================================================
    WHY COMPLIANCE MATTERS
@@ -275,12 +367,15 @@ button { font: inherit; background: none; border: 0; padding: 0; cursor: pointer
   margin-top: 36px;
 }
 
-.why__media { position: relative; }
+/* 594 x 594 frame (Figma "Group 12"); artwork sits inside it like in Figma */
+.why__media { position: relative; aspect-ratio: 1 / 1; }
 
+/* exported from the Figma frame at 594 x 594 — art bottom lines up with the last card */
 .why__image {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: contain;
+  height: 100%;
 }
 
 .why__arrow {
@@ -305,7 +400,7 @@ button { font: inherit; background: none; border: 0; padding: 0; cursor: pointer
   align-items: flex-start;
   gap: 26px;
   min-height: 142px;
-  padding: 20px;
+  padding: 19px 19px 14px;   /* + 1px border = Figma 20 / 15 */
   background: var(--bg-soft);
   border: 1px solid var(--card-border);
   border-radius: 8px;
@@ -438,7 +533,7 @@ button { font: inherit; background: none; border: 0; padding: 0; cursor: pointer
    ========================================================= */
 @media (max-width: 1199.98px) {
   /* header */
-  .header__inner { padding: 0 var(--pad); }
+  .header__inner { padding: 0 calc(var(--pad) - 5px) 0 var(--pad); }
   .nav { display: none; }
   .menu-toggle { display: inline-flex; }
 
@@ -449,7 +544,7 @@ button { font: inherit; background: none; border: 0; padding: 0; cursor: pointer
     align-items: center;
     gap: 16px;
     max-width: calc(636px + 2 * var(--pad));
-    padding: 49px var(--pad) 58px;
+    padding: 49px var(--pad) 163px;
   }
 
   .hero__content { align-items: center; text-align: center; }
@@ -467,7 +562,20 @@ button { font: inherit; background: none; border: 0; padding: 0; cursor: pointer
 
   .hero__buttons { justify-content: center; }
 
-  .hero__media { width: 100%; max-width: 636px; }
+  .hero__media {
+    --k: min(1px, calc((100vw - 2 * var(--pad)) / 636));
+    max-width: 636px;
+  }
+  .stat--trusted {
+    width: calc(263 * var(--k));
+    height: calc(104 * var(--k));
+    padding-left: calc(20 * var(--k));
+  }
+  .stat--rating {
+    width: calc(238 * var(--k));
+    height: calc(90 * var(--k));
+    padding-left: calc(15 * var(--k));
+  }
 
   /* why section */
   .why { padding: 50px var(--pad); }
@@ -496,7 +604,7 @@ button { font: inherit; background: none; border: 0; padding: 0; cursor: pointer
     margin-top: 20px;
   }
 
-  .why__media { width: 100%; max-width: 594px; margin: 0 auto; }
+  .why__media { width: 100%; max-width: 594px; margin: 0 auto; left: -10px; }
 
   .why__arrow { left: 90%; top: 0.9%; width: 6.1%; }
 
@@ -507,11 +615,10 @@ button { font: inherit; background: none; border: 0; padding: 0; cursor: pointer
     content: "";
     position: absolute;
     left: calc(-1 * var(--pad));
-    top: 30px;
+    top: -14px;
     width: 162px;
     height: 34px;
     background: url("../assets/images/chevrons.png") no-repeat left center / contain;
-    transform: translateY(-100%);
     pointer-events: none;
   }
 }
@@ -537,12 +644,13 @@ button { font: inherit; background: none; border: 0; padding: 0; cursor: pointer
 
   .hero__inner {
     gap: 36px;
-    padding: 26px 16px 20px;
+    padding: 27px 16px 20px;
   }
 
   .hero__content { width: 100%; }
 
   .hero__title { max-width: 343px; }
+  .text-underline::after { left: 0.32em; width: 4.74em; }
 
   .checklist { max-width: 315px; }
 
@@ -553,14 +661,46 @@ button { font: inherit; background: none; border: 0; padding: 0; cursor: pointer
   }
   .btn--hero { width: 100%; }
 
-  .hero__media { max-width: 350px; }
+  /* mobile banner (Figma "Group 15", 350 x 296) */
+  .hero__media {
+    --k: min(1px, calc((100vw - 25px) / 350));
+    width: min(350px, calc(100% + 7px));   /* Figma: 350px wide at x12 (bleeds past the 16px gutter) */
+    max-width: none;
+    aspect-ratio: 350 / 296;
+  }
+  .hero__chevrons { left: 3.71%; width: 24.29%; }
+  .hero__illustration { top: 13.85%; }
+
+  .stat--trusted {
+    left: 8%;
+    top: 63.51%;
+    width: calc(165 * var(--k));
+    height: calc(80 * var(--k));
+    padding-left: calc(4 * var(--k));
+    gap: calc(6 * var(--k));
+  }
+  .stat__icon { width: calc(34 * var(--k)); height: calc(34 * var(--k)); }
+  .stat__label { font-size: calc(19 * var(--k)); line-height: calc(22 * var(--k)); }
+  .stat__number { font-size: calc(22 * var(--k)); line-height: calc(26 * var(--k)); }
+
+  .stat--rating {
+    left: 48.29%;
+    top: 38.51%;
+    width: calc(176 * var(--k));
+    height: calc(60 * var(--k));
+    padding-left: calc(6 * var(--k));
+    gap: calc(10 * var(--k));
+  }
+  .stat__score { font-size: calc(22 * var(--k)); line-height: calc(27 * var(--k)); }
+  .stat__stars svg { width: calc(15 * var(--k)); height: calc(15 * var(--k)); }
+  .stat__caption { font-weight: 500; font-size: calc(19 * var(--k)); line-height: calc(22 * var(--k)); }
 
   /* why section */
   .why { padding: 50px 16px 36px; }
 
   .why__body { gap: 26px; margin-top: 36px; }
 
-  .why__media { max-width: none; }
+  .why__media { max-width: none; left: 0; }
 
   .why__arrow { left: 89%; top: -6.3%; width: 7.6%; }
 
@@ -578,7 +718,7 @@ button { font: inherit; background: none; border: 0; padding: 0; cursor: pointer
   .why__cards { gap: 26px; padding: 0; }
   .why__cards::before { display: none; }
 
-  .card { min-height: 0; }
+  .card { min-height: 0; padding: 19px; }
   .card__title { font-size: 22px; }
 }
 

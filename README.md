@@ -58,7 +58,7 @@ Font sizes and spacing scale smoothly between breakpoints. They hit the exact Fi
 | Primary dark (hover) | `#051AA3`            |
 | Soft background | `#FAFBFF`                 |
 | Card border  | `#E2E7FF`                    |
-| Font         | Roboto (menu drawer: Figtree) |
+| Font         | Roboto (menu drawer: Figtree, "4.8" rating: Inter) |
 
 | Text style   | Desktop | Tablet | Mobile |
 |--------------|---------|--------|--------|
